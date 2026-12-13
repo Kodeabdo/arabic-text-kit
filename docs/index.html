@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arabic-text-kit · تجربة مباشرة</title>
+<style>
+  :root { --bg:#faf7f2; --fg:#1d1a16; --muted:#6b645b; --card:#fff; --line:#e6dfd4; --accent:#b4572e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#16140f; --fg:#f1ece3; --muted:#a39a8d; --card:#211e18; --line:#37322a; --accent:#e08a5f; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, "Segoe UI", Tahoma, sans-serif; background:var(--bg); color:var(--fg); line-height:1.7; }
+  main { max-width:760px; margin:0 auto; padding:32px 20px 60px; }
+  h1 { margin:0 0 4px; font-size:1.8rem; }
+  .sub { color:var(--muted); margin:0 0 28px; }
+  textarea, input { width:100%; font:inherit; padding:12px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--fg); }
+  textarea { min-height:110px; resize:vertical; }
+  label { display:block; font-weight:600; margin:18px 0 6px; }
+  .grid { display:grid; gap:10px; margin-top:20px; }
+  .row { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; }
+  .row b { display:block; font-size:.85rem; color:var(--muted); font-weight:500; direction:ltr; text-align:right; font-family: ui-monospace, monospace; }
+  .row span { word-break:break-word; }
+  .hit { color:var(--accent); font-weight:700; }
+  footer { margin-top:36px; color:var(--muted); font-size:.9rem; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>arabic-text-kit</h1>
+  <p class="sub">اكتب أي نص عربي وشوف كل دالة تشتغل عليه مباشرة. Type any Arabic text and see every helper work on it live.</p>
+
+  <label for="text">النص</label>
+  <textarea id="text">إلى مدينةِ سَبْهَا في الجنوب ـــ عام ٢٠٢٦</textarea>
+
+  <label for="query">كلمة للبحث داخل النص</label>
+  <input id="query" value="سبها">
+
+  <label for="num">رقم يتكتب بالحروف</label>
+  <input id="num" type="number" value="1523">
+
+  <div class="grid" id="out"></div>
+
+  <footer>
+    كل شيء يشتغل داخل المتصفح، ولا يتبعث أي نص لأي مكان. Everything runs in your browser; nothing is sent anywhere.
+    · <a href="https://github.com/Kodeabdo/arabic-text-kit">GitHub</a>
+  </footer>
+</main>
+<script src="../src/index.js"></script>
+<script>
+(function () {
+  var K = window.ArabicTextKit;
+  var text = document.getElementById('text');
+  var query = document.getElementById('query');
+  var num = document.getElementById('num');
+  var out = document.getElementById('out');
+
+  function row(name, value, cls) {
+    var d = document.createElement('div');
+    d.className = 'row';
+    var b = document.createElement('b');
+    b.textContent = name;
+    var s = document.createElement('span');
+    s.textContent = value;
+    if (cls) s.className = cls;
+    d.appendChild(b); d.appendChild(s);
+    return d;
+  }
+
+  function words(n) {
+    try { return K.numberToArabicWords(Number(n)); }
+    catch (e) { return 'من -999,999,999 إلى 999,999,999 أرقام صحيحة فقط'; }
+  }
+
+  function render() {
+    var t = text.value, q = query.value;
+    out.replaceChildren(
+      row('normalizeArabic', K.normalizeArabic(t)),
+      row('removeTashkeel', K.removeTashkeel(t)),
+      row('toWesternDigits', K.toWesternDigits(t)),
+      row('toArabicDigits', K.toArabicDigits(t)),
+      row('slugify', K.slugify(t)),
+      row('detectDirection', K.detectDirection(t)),
+      row('readingTime', K.readingTime(t) + ' دقيقة'),
+      row('arabicIncludes(text, query)', K.arabicIncludes(t, q) ? 'نعم، موجودة' : 'لا', K.arabicIncludes(t, q) ? 'hit' : ''),
+      row('numberToArabicWords', num.value === '' ? '' : words(num.value))
+    );
+  }
+  [text, query, num].forEach(function (el) { el.addEventListener('input', render); });
+  render();
+})();
+</script>
+</body>
+</html>
