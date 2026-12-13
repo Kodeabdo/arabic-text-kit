@@ -1,0 +1,12 @@
+{
+  "name": "arabic-text-kit",
+  "version": "0.2.0",
+  "description": "Small, dependency-free helpers for Arabic text on the web: normalization, digits, direction, slugs and search.",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": ["arabic", "rtl", "normalize", "tashkeel", "slug", "i18n"],
+  "author": "Abdrhman (Kodeabdo)",
+  "license": "MIT"
+}
