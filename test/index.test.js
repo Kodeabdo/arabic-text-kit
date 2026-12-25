@@ -66,6 +66,23 @@ test('numberToArabicWords', () => {
   assert.throws(() => w(1.5), RangeError);
 });
 
+test('numberToArabicWords: hundreds of thousands and millions', () => {
+  const w = k.numberToArabicWords;
+  assert.strictEqual(w(200000), 'مئتا ألف');
+  assert.strictEqual(w(102000), 'مائة ألف وألفان');
+  assert.strictEqual(w(101000), 'مائة ألف وألف');
+  assert.strictEqual(w(202000), 'مئتا ألف وألفان');
+  assert.strictEqual(w(300000), 'ثلاثمائة ألف');
+  assert.strictEqual(w(103000), 'مائة وثلاثة آلاف');
+  assert.strictEqual(w(111000), 'مائة وأحد عشر ألفًا');
+  assert.strictEqual(w(210000), 'مئتان وعشرة آلاف');
+  assert.strictEqual(w(200500), 'مئتا ألف وخمسمائة');
+  assert.strictEqual(w(200000000), 'مئتا مليون');
+  assert.strictEqual(w(102000000), 'مائة مليون ومليونان');
+  assert.strictEqual(w(2000000), 'مليونان');
+  assert.strictEqual(w(200200200), 'مئتا مليون ومئتا ألف ومئتان');
+});
+
 test('works as a browser global too', () => {
   const vm = require('node:vm');
   const fs = require('node:fs');
