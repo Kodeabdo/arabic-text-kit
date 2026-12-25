@@ -1,6 +1,6 @@
 {
   "name": "arabic-text-kit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Small, dependency-free helpers for Arabic text on the web: normalization, digits, direction, slugs and search.",
   "main": "src/index.js",
   "scripts": {
