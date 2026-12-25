@@ -133,10 +133,19 @@ function below1000(n) {
   return parts.join(' و');
 }
 
+// Before a counted noun, 200 drops its final nun: مئتا ألف, not مئتان ألف.
+const HUNDREDS_BEFORE_NOUN = HUNDREDS.slice();
+HUNDREDS_BEFORE_NOUN[2] = 'مئتا';
+
 function scaleWords(count, forms) {
   if (count === 1) return forms.one;
   if (count === 2) return forms.two;
+  const h = Math.floor(count / 100);
   const last2 = count % 100;
+  // 200,000 → مئتا ألف
+  if (last2 === 0) return HUNDREDS_BEFORE_NOUN[h] + ' ' + forms.one;
+  // 101,000 → مائة ألف وألف, 102,000 → مائة ألف وألفان
+  if (h && last2 <= 2) return scaleWords(h * 100, forms) + ' و' + scaleWords(last2, forms);
   if (last2 >= 3 && last2 <= 10) return below1000(count) + ' ' + forms.plural;
   if (last2 >= 11) return below1000(count) + ' ' + forms.accusative;
   return below1000(count) + ' ' + forms.one;
